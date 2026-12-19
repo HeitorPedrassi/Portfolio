@@ -5,39 +5,132 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Heitor G. Pedrassi</title>
   <link rel="icon" type="image/png" href="Icon/Icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" 
+      href="https://fonts.gstatic.com" 
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet">
   <link rel="stylesheet" href="Style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
   <div class="container">
-    <aside class="sidebar">
-      <header>
-        <h1 class="Titulo">Heitor G. Pedrassi</h1>
-        <h2>Data Engineer</h2>
-        <nav>
-          <ul>
-            <li><a href="#sobre">Sobre mim</a></li>
-            <li><a href="#habilidades">Habilidades</a></li>
-            <li><a href="#experiencia">Experiência</a></li>
-            <li><a href="#projetos">Projetos</a></li>
-          </ul>
-        </nav>
-        <div class="social-icons">
-          <a href="https://www.linkedin.com/in/heitor-guerra-pedrassi-a7079b1a2/" target="_blank" aria-label="LinkedIn">
-            <i class="fab fa-linkedin"></i>
-          </a>
-          <a href="https://github.com/HeitorPedrassi" target="_blank" aria-label="GitHub">
-            <i class="fab fa-github"></i>
-          </a>
-          <a href="mailto:heitor.g.p@hotmail.com" aria-label="Email">
-            <i class="fas fa-envelope"></i>
-          </a>
-          <a href="https://www.instagram.com/heitor.guerra13/" target="_blank" aria-label="Instagram">
-            <i class="fab fa-instagram"></i>
-          </a>
-        </div>
-      </header>
-    </aside>
+<aside class="sidebar">
+
+  <header class="sidebar-header">
+
+    <!-- Apresentação -->
+
+    <div class="sidebar-intro">
+
+      <h1 class="Titulo">
+        Heitor G. Pedrassi
+      </h1>
+
+      <h2 class="sidebar-role">
+        Data Engineer
+      </h2>
+
+
+    </div>
+
+    <!-- Currículo -->
+
+
+    <!-- Navegação -->
+
+    <nav class="sidebar-nav">
+
+      <ul>
+
+        <li>
+          <a href="#sobre">Sobre mim</a>
+        </li>
+
+        <li>
+  <a href="#areas">Áreas de atuação</a>
+</li>
+
+        <li>
+          <a href="#habilidades">Habilidades</a>
+        </li>
+
+        <li>
+          <a href="#experiencia">Experiência</a>
+        </li>
+
+        <li>
+          <a href="#projetos">Projetos</a>
+        </li>
+
+        <li>
+  <a href="#ui-lab">UI Lab</a>
+</li>
+
+      </ul>
+
+    </nav>
+
+    <!-- Onda animada -->
+
+    <div class="sidebar-wave" aria-hidden="true">
+      <canvas id="waveCanvas"></canvas>
+    </div>
+
+    <!-- Rodapé -->
+
+    <div class="sidebar-footer">
+
+      <div class="social-icons">
+
+        <a href="https://www.linkedin.com/in/heitor-guerra-pedrassi-a7079b1a2/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="LinkedIn">
+
+          <i class="fab fa-linkedin"></i>
+
+        </a>
+
+        <a href="https://github.com/HeitorPedrassi"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="GitHub">
+
+          <i class="fab fa-github"></i>
+
+        </a>
+
+        <a href="mailto:heitor.g.p@hotmail.com"
+           aria-label="Email">
+
+          <i class="fas fa-envelope"></i>
+
+        </a>
+
+        <a href="https://www.instagram.com/heitor.guerra13/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Instagram">
+
+          <i class="fab fa-instagram"></i>
+
+        </a>
+
+      </div>
+
+      <span class="sidebar-copyright">
+        © Heitor G. Pedrassi
+      </span>
+
+    </div>
+
+  </header>
+
+</aside>
     <main class="conteudo">
       <section id="sobre">
         <h2>Sobre mim</h2>
@@ -45,330 +138,1516 @@
         <p>Nos últimos anos atuei em diversos projetos voltados à digitalização de processos industriais no contexto da Indústria 4.0, com foco na integração de aplicações em redes industriais e protocolos de comunicação. Também participei do desenvolvimento de interfaces para usuários e da criação de algoritmos back-end, sempre buscando soluções que conectem eficiência técnica com usabilidade.</p>
         <p>Estou sempre em busca de novos desafios relacionados ao desenvolvimento front-end, com o objetivo de criar interfaces cada vez mais intuitivas, modernas e eficientes. Procuro, a cada projeto, aprender e aplicar um conhecimento novo para, através de uma evolução constante, estar sempre capacitado para ideias complexas e avançadas.</p>
       </section>
-      <section id="habilidades">
+
+<!-- ========================================
+     ÁREAS DE ATUAÇÃO
+========================================= -->
+
+<section id="areas">
+
+  <h2>Áreas de atuação</h2>
+
+  <div class="areas-container">
+
+    <!-- Desenvolvimento de software -->
+
+    <div class="area-item">
+
+      <div class="area-icon">
+        <i class="fas fa-code"></i>
+      </div>
+
+      <div class="area-content">
+
+        <h3>Desenvolvimento de software</h3>
+
+        <p>
+          Desenvolvimento de aplicações, interfaces
+          personalizadas, APIs e componentes reutilizáveis.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Engenharia de dados -->
+
+    <div class="area-item">
+
+      <div class="area-icon">
+        <i class="fas fa-database"></i>
+      </div>
+
+      <div class="area-content">
+
+        <h3>Engenharia de dados</h3>
+
+        <p>
+          Aquisição, processamento, armazenamento
+          e disponibilização de dados para aplicações.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Visualização de dados -->
+
+    <div class="area-item">
+
+      <div class="area-icon">
+        <i class="fas fa-chart-line"></i>
+      </div>
+
+      <div class="area-content">
+
+        <h3>Visualização de dados</h3>
+
+        <p>
+          Desenvolvimento de dashboards interativos
+          e monitoramento de processos em tempo real.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Integração de sistemas -->
+
+    <div class="area-item">
+
+      <div class="area-icon">
+        <i class="fas fa-network-wired"></i>
+      </div>
+
+      <div class="area-content">
+
+        <h3>Integração de sistemas</h3>
+
+        <p>
+          Integração entre dispositivos, aplicações,
+          redes industriais e protocolos de comunicação.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     HABILIDADES
+========================================= -->
+
+<section id="habilidades">
+
   <h2>Habilidades</h2>
 
+  <!-- Front-end -->
+
   <div class="categoria-habilidade">
+
     <h3>Front-end</h3>
+
     <div class="habilidades-container">
 
-      <div class="habilidade">
-        <img src="Imagens/HTML.png" alt="HTML" />
-        <div class="skill-info">
-          <span class="skill-name">HTML</span>
-          <div class="skill-level">
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-          </div>
-        </div>
-      </div>
+      <span class="habilidade"
+            style="--skill-color: #e34f26; --level: 3"
+            tabindex="0">
+        HTML
+        <span class="skill-rating"
+              role="img"
+              aria-label="Nível de conhecimento: 3 de 5">
+          <span class="rating-dots"></span>
+        </span>
+      </span>
 
-      <div class="habilidade">
-        <img src="Imagens/CSS.png" alt="CSS" />
-        <div class="skill-info">
-          <span class="skill-name">CSS</span>
-          <div class="skill-level">
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-          </div>
-        </div>
-      </div>
+      <span class="habilidade"
+            style="--skill-color: #4285f4; --level: 3"
+            tabindex="0">
+        CSS
+        <span class="skill-rating"
+              role="img"
+              aria-label="Nível de conhecimento: 3 de 5">
+          <span class="rating-dots"></span>
+        </span>
+      </span>
 
-      <div class="habilidade">
-        <img src="Imagens/JS.png" alt="JavaScript" />
-        <div class="skill-info">
-          <span class="skill-name">JavaScript</span>
-          <div class="skill-level">
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot half"></span>
-          <span class="dot"></span>
-          </div>
-        </div>
-      </div>
+      <span class="habilidade"
+            style="--skill-color: #f7df1e; --level: 3.5"
+            tabindex="0">
+        JavaScript
+        <span class="skill-rating"
+              role="img"
+              aria-label="Nível de conhecimento: 3,5 de 5">
+          <span class="rating-dots"></span>
+        </span>
+      </span>
+
+      <span class="habilidade"
+      style="--skill-color: #42b883; --level: 3"
+      tabindex="0">
+  Vue.js
+  <span class="skill-rating"
+        role="img"
+        aria-label="Nível de conhecimento: 3 de 5">
+    <span class="rating-dots"></span>
+  </span>
+</span>
 
     </div>
+
   </div>
 
+  <!-- Back-end -->
+
   <div class="categoria-habilidade">
+
     <h3>Back-end</h3>
+
     <div class="habilidades-container">
 
-      <div class="habilidade">
-        <img src="Imagens/PY.png" alt="Python" />
-        <div class="skill-info">
-          <span class="skill-name">Python</span>
-          <div class="skill-level">
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-          </div>
-        </div>
-      </div>
+      <span class="habilidade"
+            style="--skill-color: #38bdf8; --level: 3"
+            tabindex="0">
+        Python
+        <span class="skill-rating"
+              role="img"
+              aria-label="Nível de conhecimento: 3 de 5">
+          <span class="rating-dots"></span>
+        </span>
+      </span>
 
-      <div class="habilidade">
-        <img src="Imagens/C.png" alt="C" />
-        <div class="skill-info">
-          <span class="skill-name">C#</span>
-          <div class="skill-level">
-          <span class="dot active"></span>
-          <span class="dot half"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-          </div>
-        </div>
-      </div>      
+      <span class="habilidade"
+            style="--skill-color: #a78bfa; --level: 1.5"
+            tabindex="0">
+        C#
+        <span class="skill-rating"
+              role="img"
+              aria-label="Nível de conhecimento: 1,5 de 5">
+          <span class="rating-dots"></span>
+        </span>
+      </span>
 
-      <div class="habilidade">
-        <img src="Imagens/LUA.png" alt="Lua" />
-        <div class="skill-info">
-          <span class="skill-name">Lua</span>
-          <div class="skill-level">
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-          </div>
-        </div>
-      </div>
+      <span class="habilidade"
+            style="--skill-color: #6366f1; --level: 3"
+            tabindex="0">
+        Lua
+        <span class="skill-rating"
+              role="img"
+              aria-label="Nível de conhecimento: 3 de 5">
+          <span class="rating-dots"></span>
+        </span>
+      </span>
+
+      <span class="habilidade"
+      style="--skill-color: #84cc16; --level: 3"
+      tabindex="0">
+  Node.js
+  <span class="skill-rating"
+        role="img"
+        aria-label="Nível de conhecimento: 3 de 5">
+    <span class="rating-dots"></span>
+  </span>
+</span>
+
+<span class="habilidade"
+      style="--skill-color: #38bdf8; --level: 3.5"
+      tabindex="0">
+  REST API
+  <span class="skill-rating"
+        role="img"
+        aria-label="Nível de conhecimento: 3,5 de 5">
+    <span class="rating-dots"></span>
+  </span>
+</span>
 
     </div>
+
   </div>
 
+  <!-- Dados e Visualização -->
+
   <div class="categoria-habilidade">
+
     <h3>Dados e Visualização</h3>
+
     <div class="habilidades-container">
 
-      <div class="habilidade">
-        <img src="Imagens/MYSQL.png" alt="MYSQL" />
-        <div class="skill-info">
-          <span class="skill-name">MYSQL</span>
-          <div class="skill-level">
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot half"></span>
-          <span class="dot"></span>
-          </div>
-        </div>
-      </div>
+      <span class="habilidade"
+            style="--skill-color: #38bdf8; --level: 3.5"
+            tabindex="0">
+        MySQL
+        <span class="skill-rating"
+              role="img"
+              aria-label="Nível de conhecimento: 3,5 de 5">
+          <span class="rating-dots"></span>
+        </span>
+      </span>
 
-      <div class="habilidade">
-        <img src="Imagens/INFLUX.png" alt="InfluxDB" />
-        <div class="skill-info">
-          <span class="skill-name">InfluxDB</span>
-          <div class="skill-level">
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot"></span>
-          </div>
-        </div>
-      </div>
+      <span class="habilidade"
+            style="--skill-color: #a78bfa; --level: 4"
+            tabindex="0">
+        InfluxDB
+        <span class="skill-rating"
+              role="img"
+              aria-label="Nível de conhecimento: 4 de 5">
+          <span class="rating-dots"></span>
+        </span>
+      </span>
 
-      <div class="habilidade">
-        <img src="Imagens/GRAFANA.png" alt="Grafana" />
-        <div class="skill-info">
-          <span class="skill-name">Grafana</span>
-          <div class="skill-level">
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot half"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-          </div>
-        </div>
-      </div>
+      <span class="habilidade"
+            style="--skill-color: #f97316; --level: 2.5"
+            tabindex="0">
+        Grafana
+        <span class="skill-rating"
+              role="img"
+              aria-label="Nível de conhecimento: 2,5 de 5">
+          <span class="rating-dots"></span>
+        </span>
+      </span>
+      <span class="habilidade"
+      style="--skill-color: #c49a79; --level: 3.5"
+      tabindex="0">
+  MariaDB
+  <span class="skill-rating"
+        role="img"
+        aria-label="Nível de conhecimento: 3,5 de 5">
+    <span class="rating-dots"></span>
+  </span>
+</span>
+<span class="habilidade"
+      style="--skill-color: #0f80cc; --level: 3"
+      tabindex="0">
+  SQLite
+  <span class="skill-rating"
+        role="img"
+        aria-label="Nível de conhecimento: 3 de 5">
+    <span class="rating-dots"></span>
+  </span>
+</span>
+<span class="habilidade"
+      style="--skill-color: #336791; --level: 2"
+      tabindex="0">
+  PostgreSQL
+  <span class="skill-rating"
+        role="img"
+        aria-label="Nível de conhecimento: 2 de 5">
+    <span class="rating-dots"></span>
+  </span>
+</span>
 
     </div>
+
   </div>
 
+  <!-- Sistemas e Ferramentas -->
+
   <div class="categoria-habilidade">
+
     <h3>Sistemas e Ferramentas</h3>
+
     <div class="habilidades-container">
 
-      <div class="habilidade">
-        <img src="Imagens/NODERED.png" alt="Node-RED" />
-        <div class="skill-info">
-          <span class="skill-name">Node-RED</span>
-          <div class="skill-level">
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot half"></span>
-          </div>
-        </div>
-      </div>
+      <span class="habilidade"
+            style="--skill-color: #ef4444; --level: 4.5"
+            tabindex="0">
+        Node-RED
+        <span class="skill-rating"
+              role="img"
+              aria-label="Nível de conhecimento: 4,5 de 5">
+          <span class="rating-dots"></span>
+        </span>
+      </span>
 
-      <div class="habilidade">
-        <img src="Imagens/DOCKER.png" alt="Docker" />
-        <div class="skill-info">
-          <span class="skill-name">Docker</span>
-          <div class="skill-level">
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot half"></span>
-          <span class="dot"></span>
-          </div>
-        </div>
-      </div>
+      <span class="habilidade"
+            style="--skill-color: #2496ed; --level: 3.5"
+            tabindex="0">
+        Docker
+        <span class="skill-rating"
+              role="img"
+              aria-label="Nível de conhecimento: 3,5 de 5">
+          <span class="rating-dots"></span>
+        </span>
+      </span>
+
+      <span class="habilidade"
+      style="--skill-color: #13bef9; --level: 3.5"
+      tabindex="0">
+  Portainer
+  <span class="skill-rating"
+        role="img"
+        aria-label="Nível de conhecimento: 3,5 de 5">
+    <span class="rating-dots"></span>
+  </span>
+</span>
+
+      <span class="habilidade"
+      style="--skill-color: #eab308; --level: 2"
+      tabindex="0">
+  Linux
+  <span class="skill-rating"
+        role="img"
+        aria-label="Nível de conhecimento: 2 de 5">
+    <span class="rating-dots"></span>
+  </span>
+</span>
+<span class="habilidade"
+      style="--skill-color: #f05032; --level: 2.5"
+      tabindex="0">
+  Git
+  <span class="skill-rating"
+        role="img"
+        aria-label="Nível de conhecimento: 2,5 de 5">
+    <span class="rating-dots"></span>
+  </span>
+</span>
 
     </div>
+
   </div>
+
+  <!-- Comunicação Industrial -->
 
   <div class="categoria-habilidade">
+
     <h3>Comunicação Industrial</h3>
+
     <div class="habilidades-container">
 
-      <div class="habilidade">
-        <img src="Imagens/PROFINET.png" alt="Profinet" />
-        <div class="skill-info">
-          <span class="skill-name">Profinet</span>
-          <div class="skill-level">
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-          </div>
-        </div>
-      </div>
+      <span class="habilidade"
+            style="--skill-color: #4ade80; --level: 3"
+            tabindex="0">
+        Profinet
+        <span class="skill-rating"
+              role="img"
+              aria-label="Nível de conhecimento: 3 de 5">
+          <span class="rating-dots"></span>
+        </span>
+      </span>
 
-      <div class="habilidade">
-        <img src="Imagens/ETHERNETIP.png" alt="EthernetIP" />
-        <div class="skill-info">
-          <span class="skill-name">EthernetIP</span>
-          <div class="skill-level">
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-          </div>
-        </div>
-      </div>
+      <span class="habilidade"
+            style="--skill-color: #38bdf8; --level: 3"
+            tabindex="0">
+        EtherNet/IP
+        <span class="skill-rating"
+              role="img"
+              aria-label="Nível de conhecimento: 3 de 5">
+          <span class="rating-dots"></span>
+        </span>
+      </span>
 
-      <div class="habilidade">
-        <img src="Imagens/OPCUA.png" alt="OPCUA" />
-        <div class="skill-info">
-          <span class="skill-name">OPCUA</span>
-          <div class="skill-level">
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot half"></span>
-          <span class="dot"></span>
-          </div>
-        </div>
-      </div>
-      
-      <div class="habilidade">
-        <img src="Imagens/MQTT.png" alt="MQTT" />
-        <div class="skill-info">
-          <span class="skill-name">MQTT</span>
-          <div class="skill-level">
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot half"></span>
-          </div>
-        </div>
-      </div>
+      <span class="habilidade"
+            style="--skill-color: #60a5fa; --level: 3.5"
+            tabindex="0">
+        OPC UA
+        <span class="skill-rating"
+              role="img"
+              aria-label="Nível de conhecimento: 3,5 de 5">
+          <span class="rating-dots"></span>
+        </span>
+      </span>
 
-      <div class="habilidade">
-        <img src="Imagens/IOLINK.png" alt="IOLINK" />
-        <div class="skill-info">
-          <span class="skill-name">IOLINK</span>
-          <div class="skill-level">
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot half"></span>
-          </div>
-        </div>
-      </div>  
+      <span class="habilidade"
+            style="--skill-color: #eab308; --level: 4.5"
+            tabindex="0">
+        IO-Link
+        <span class="skill-rating"
+              role="img"
+              aria-label="Nível de conhecimento: 4,5 de 5">
+          <span class="rating-dots"></span>
+        </span>
+      </span>
+      <span class="habilidade"
+      style="--skill-color: #f97316; --level: 3.5"
+      tabindex="0">
+  Modbus TCP
+  <span class="skill-rating"
+        role="img"
+        aria-label="Nível de conhecimento: 3,5 de 5">
+    <span class="rating-dots"></span>
+  </span>
+</span>
 
     </div>
+
   </div>
+
+
+    <div class="categoria-habilidade">
+
+    <h3>Redes e Protocolos</h3>
+
+    <div class="habilidades-container">
+      <span class="habilidade"
+      style="--skill-color: #38bdf8; --level: 3.5"
+      tabindex="0">
+  TCP/IP
+  <span class="skill-rating"
+        role="img"
+        aria-label="Nível de conhecimento: 3,5 de 5">
+    <span class="rating-dots"></span>
+  </span>
+</span>
+      <span class="habilidade"
+            style="--skill-color: #a78bfa; --level: 4.5"
+            tabindex="0">
+        MQTT
+        <span class="skill-rating"
+              role="img"
+              aria-label="Nível de conhecimento: 4,5 de 5">
+          <span class="rating-dots"></span>
+        </span>
+      </span>
+
+      <span class="habilidade"
+      style="--skill-color: #34d399; --level: 3.5"
+      tabindex="0">
+  HTTP / HTTPS
+  <span class="skill-rating"
+        role="img"
+        aria-label="Nível de conhecimento: 3,5 de 5">
+    <span class="rating-dots"></span>
+  </span>
+</span>
+
+<span class="habilidade"
+      style="--skill-color: #818cf8; --level: 3"
+      tabindex="0">
+  WebSocket
+  <span class="skill-rating"
+        role="img"
+        aria-label="Nível de conhecimento: 3 de 5">
+    <span class="rating-dots"></span>
+  </span>
+</span>
+<span class="habilidade"
+      style="--skill-color: #eab308; --level: 3"
+      tabindex="0">
+  FTP
+  <span class="skill-rating"
+        role="img"
+        aria-label="Nível de conhecimento: 3 de 5">
+    <span class="rating-dots"></span>
+  </span>
+</span>
+ <span class="habilidade"
+      style="--skill-color: #94a3b8; --level: 3"
+      tabindex="0">
+  SSH
+  <span class="skill-rating"
+        role="img"
+        aria-label="Nível de conhecimento: 3 de 5">
+    <span class="rating-dots"></span>
+  </span>
+</span>
+      
+
+    </div>
+
+  </div>
+
 </section>
-      <section id="experiencia">
-        <h2>Experiência</h2>
-        <div class="timeline" id="timeline">
-          <div class="timeline-item">
-            <div class="timeline-point"></div>
-            <div class="timeline-content">
-              <h3>SICK Sensor Intelligence</h3>
-              <p class="cargo">Especialista Júnior (Time de aplicações) • 2025 - Atual</p>
-              <p>Administração de treinamentos avançados, suporte pré-venda e pós-venda, consulta para aplicações, divulgação de lançamentos. </p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-point"></div>
-            <div class="timeline-content">
-              <h3>SICK Sensor Intelligence</h3>
-              <p class="cargo">Assistente Técnico (Time de aplicações) • 2023 - 2025</p>
-              <p>Visitas técnicas, desenvolvimento de aplicações, promoção de produtos, criação de scripts, desenvolvimento back-end, elaboração de interfaces personalizadas. </p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-point"></div>
-            <div class="timeline-content">
-              <h3>SICK Sensor Intelligence</h3>
-              <p class="cargo">Estagiário (Time de aplicações) • 2022 - 2023</p>
-              <p>Coleta de dados, testes em laboratório, criação de dashboards.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+
+<section id="experiencia">
+
+  <h2>Experiência</h2>
+
+  <div class="career-company">
+
+    <h3>SICK Sensor Intelligence</h3>
+
+    <p>Time de aplicações · 2022 — Atual</p>
+
+  </div>
+
+  <div class="career-timeline">
+
+    <!-- Especialista Pleno -->
+
+    <div class="career-item current"
+         style="--delay: 0s">
+
+      <div class="career-date">
+        2026 — Atual
+      </div>
+
+      <div class="career-rail">
+        <span class="career-dot"></span>
+      </div>
+
+      <div class="career-content">
+
+        <h3>Especialista de aplicações Pleno</h3>
+
+        <p>
+          Desenvolvimento e arquitetura de soluções digitais
+          aplicadas à indústria, integração de sistemas,
+          processamento de dados e implementação de aplicações
+          personalizadas.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Especialista Júnior -->
+
+    <div class="career-item"
+         style="--delay: 0.4s">
+
+      <div class="career-date">
+        2025 — 2026
+      </div>
+
+      <div class="career-rail">
+        <span class="career-dot"></span>
+      </div>
+
+      <div class="career-content">
+
+        <h3>Especialista de aplicações Júnior</h3>
+
+        <p>
+          Especialização em tecnologias e soluções industriais,
+          realização de treinamentos técnicos avançados,
+          consultoria para aplicações e suporte técnico
+          pré-venda e pós-venda. Apoio à implementação
+          e divulgação de novas tecnologias.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Assistente Técnico -->
+
+    <div class="career-item"
+         style="--delay: 0.8s">
+
+      <div class="career-date">
+        2023 — 2025
+      </div>
+
+      <div class="career-rail">
+        <span class="career-dot"></span>
+      </div>
+
+      <div class="career-content">
+
+        <h3>Assistente Técnico</h3>
+
+        <p>
+          Desenvolvimento de aplicações industriais,
+          criação de scripts, integração de dispositivos
+          e protocolos de comunicação, desenvolvimento
+          back-end e elaboração de interfaces personalizadas.
+          Realização de visitas técnicas e implementação
+          de soluções.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Estagiário -->
+
+    <div class="career-item"
+         style="--delay: 1.2s">
+
+      <div class="career-date">
+        2022 — 2023
+      </div>
+
+      <div class="career-rail">
+        <span class="career-dot"></span>
+      </div>
+
+      <div class="career-content">
+
+        <h3>Estagiário</h3>
+
+        <p>
+          Apoio ao desenvolvimento de aplicações,
+          aquisição e visualização de dados, realização
+          de testes em laboratório e criação de dashboards
+          para monitoramento de processos industriais.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
       <section id="projetos">
-        <h2>Projetos</h2>
-        <div class="card-projeto">
-          <div class="card-imagem">
-          <img src="Imagens_Projetos/Portfolio.PNG" alt="Portfolio">
-          </div>
-          <div class="card-conteudo">
-            <h3>Portfólio</h3>
-            <p>Página desenvolvida para apresentar dados pessoais.</p>
-            <div class="tags">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-            </div>
-         </div>
+
+  <h2>Projetos</h2>
+
+  <div class="projects-list">
+
+<article class="project-item">
+
+  <button class="project-header"
+          type="button"
+          aria-expanded="false"
+          aria-controls="project-bulkscan">
+
+    <span class="project-number"></span>
+
+    <span class="project-heading">
+
+      <span class="project-title">
+        BulkScan
+      </span>
+
+      <span class="project-summary">
+        Sistema de monitoramento de fluxo de material
+      </span>
+
+    </span>
+
+    <span class="project-toggle"></span>
+
+  </button>
+
+  <div class="project-body" id="project-bulkscan" inert>
+
+    <div class="project-clip">
+
+      <div class="project-details">
+
+        <div class="project-image">
+          <img src="Imagens_Projetos/BulkScan.png"
+               alt="Interface de monitoramento BulkScan"
+               loading="lazy">
         </div>
-        <div class="card-projeto">
-          <div class="card-imagem">
-          <img src="Imagens_Projetos/Bulkscan.png" alt="Dashboard - LIDAR">
-          </div>
-          <div class="card-conteudo">
-            <h3>Inspeção de correias transportadoras</h3>
-            <p>Dashboard para visualização de dados de sensor LIDAR em tempo real.</p>
-            <div class="tags">
+
+        <div class="project-info">
+
+          <p>
+            Sistema de monitoramento industrial desenvolvido para
+            aquisição, visualização e análise de dados provenientes
+            do sensor LiDAR BulkScan.
+          </p>
+
+          <p>
+            Permite acompanhar indicadores de fluxo volumétrico,
+            fluxo mássico, velocidade da esteira, altura do material
+            e condições operacionais do equipamento.
+            A integração com o InfluxDB possibilita a consulta
+            de dados históricos e a identificação de tendências
+            e variações nas medições.
+          </p>
+
+          <p>
+            A aplicação conta também com gerenciamento de receitas
+            para parametrização de diferentes materiais, integração
+            com câmeras industriais para visualização do ambiente
+            operacional e captura de eventos associados a alertas.
+          </p>
+
+          <div class="project-tags">
+            <span>Node-RED</span>
+            <span>JavaScript</span>
             <span>HTML</span>
             <span>CSS</span>
-            <span>JavaScript</span>
-            <span>Node-RED</span>
+            <span>Vue</span>
             <span>InfluxDB</span>
             <span>Docker</span>
-            </div>
-         </div>
-      </section>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</article>
+
+
+<article class="project-item">
+
+  <button class="project-header"
+          type="button"
+          aria-expanded="false"
+          aria-controls="project-datadash">
+
+    <span class="project-number"></span>
+
+    <span class="project-heading">
+
+      <span class="project-title">
+        DataDash
+      </span>
+
+      <span class="project-summary">
+        Plataforma de supervisão e integração de dados
+      </span>
+
+    </span>
+
+    <span class="project-toggle"></span>
+
+  </button>
+
+  <div class="project-body" id="project-datadash" inert>
+
+    <div class="project-clip">
+
+      <div class="project-details">
+
+        <div class="project-image">
+          <img src="Imagens_Projetos/Data_Dash.png"
+               alt="Interface da plataforma DataDash"
+               loading="lazy">
+        </div>
+
+        <div class="project-info">
+
+          <p>
+            Projeto pessoal em desenvolvimento voltado à criação
+            de uma plataforma de supervisão industrial de fácil
+            configuração, com arquitetura modular e alta
+            flexibilidade.
+          </p>
+
+          <p>
+            A plataforma tem como proposta centralizar a integração
+            de dispositivos por meio de diferentes protocolos de
+            comunicação, disponibilizando ferramentas para
+            gerenciamento de conexões, organização de dispositivos
+            e vinculação de pontos de dados.
+          </p>
+
+          <p>
+            O projeto contempla um ambiente para construção de
+            lógicas de processamento e transformação de dados,
+            denominado DataLogic, além de um editor visual de
+            dashboards com componentes personalizáveis, vinculação
+            de dados e posicionamento por drag and drop.
+          </p>
+
+          <p>
+            Seu objetivo é simplificar o desenvolvimento de
+            aplicações de supervisão e monitoramento, reduzindo
+            a necessidade de programação específica para cada
+            projeto.
+          </p>
+
+          <div class="project-tags">
+            <span>Vue.js</span>
+            <span>JavaScript</span>
+            <span>Node.js</span>
+            <span>SQLite</span>
+            <span>REST API</span>
+            <span>TCP/IP</span>
+            <span>MQTT</span>
+            <span>CSS</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</article>
+
+
+<article class="project-item">
+
+  <button class="project-header"
+          type="button"
+          aria-expanded="false"
+          aria-controls="project-prumo">
+
+    <span class="project-number"></span>
+
+    <span class="project-heading">
+
+      <span class="project-title">
+        Prumo Eletrônico
+      </span>
+
+      <span class="project-summary">
+        Sistema de monitoramento e análise de inclinação
+      </span>
+
+    </span>
+
+    <span class="project-toggle"></span>
+
+  </button>
+
+  <div class="project-body" id="project-prumo" inert>
+
+    <div class="project-clip">
+
+      <div class="project-details">
+
+        <div class="project-image">
+          <img src="Imagens_Projetos/Prumo.png"
+               alt="Sistema de monitoramento de inclinação"
+               loading="lazy">
+        </div>
+
+        <div class="project-info">
+
+          <p>
+            Sistema desenvolvido para aquisição e monitoramento
+            em tempo real de dados provenientes de um inclinômetro,
+            utilizando uma representação gráfica de um prumo
+            eletrônico para visualização da inclinação em dois
+            eixos.
+          </p>
+
+          <p>
+            A aplicação permite configurar limites operacionais,
+            resolução da escala, zonas de alerta e perigo, rotação,
+            espelhamento, compensação de desvios e parâmetros de
+            visualização. Possui mecanismos de autenticação e
+            restrição de funcionalidades, permitindo que apenas
+            usuários autorizados realizem determinadas alterações.
+          </p>
+
+          <p>
+            O sistema conta com gerenciamento de receitas
+            integrado ao MariaDB, possibilitando armazenar e
+            recuperar conjuntos de configurações para diferentes
+            condições de operação.
+          </p>
+
+          <p>
+            A integração com o InfluxDB permite registrar os
+            dados de inclinação durante períodos específicos
+            de operação. A aplicação disponibiliza uma interface
+            dedicada à consulta de gravações anteriores,
+            possibilitando a análise histórica do comportamento
+            dos dois eixos monitorados.
+          </p>
+
+          <div class="project-tags">
+            <span>Node-RED</span>
+            <span>Vue.js</span>
+            <span>JavaScript</span>
+            <span>SVG</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>MariaDB</span>
+            <span>InfluxDB</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</article>
+
+
+<article class="project-item">
+
+  <button class="project-header"
+          type="button"
+          aria-expanded="false"
+          aria-controls="project-streaming">
+
+    <span class="project-number"></span>
+
+    <span class="project-heading">
+
+      <span class="project-title">
+        Plataforma Privada de Streaming
+      </span>
+
+      <span class="project-summary">
+        Gerenciamento multimídia e comunidade de usuários
+      </span>
+
+    </span>
+
+    <span class="project-toggle"></span>
+
+  </button>
+
+  <div class="project-body" id="project-streaming" inert>
+
+    <div class="project-clip">
+
+      <div class="project-details">
+
+        <div class="project-image">
+          <img src="Imagens_Projetos/Heiflix.png"
+               alt="Painel administrativo da plataforma de streaming"
+               loading="lazy">
+        </div>
+
+        <div class="project-info">
+
+          <p>
+            Projeto pessoal atualmente em desenvolvimento,
+            voltado à criação de uma plataforma privada de
+            streaming para gerenciamento, organização e
+            reprodução de um acervo multimídia local.
+          </p>
+
+          <p>
+            A aplicação possui uma arquitetura full-stack,
+            com mecanismos de identificação automática de
+            arquivos, gerenciamento de bibliotecas de
+            armazenamento, catalogação de filmes e séries
+            e integração com serviços externos de metadados.
+          </p>
+
+          <p>
+            A proposta contempla uma experiência personalizada
+            para cada usuário, incluindo histórico de reprodução,
+            listas de favoritos, avaliações, recomendações
+            e gerenciamento de progresso individual.
+          </p>
+
+          <p>
+            O projeto busca também integrar funcionalidades
+            sociais, como publicações sobre lançamentos,
+            comentários, indicações de conteúdo e votações
+            para inclusão de novos títulos no catálogo.
+            A administração da plataforma será centralizada
+            em um painel dedicado ao gerenciamento de
+            conteúdos, usuários, convites e solicitações.
+          </p>
+
+          <div class="project-tags">
+            <span>Vue.js</span>
+            <span>Node.js</span>
+            <span>JavaScript</span>
+            <span>MySQL</span>
+            <span>REST API</span>
+            <span>CSS</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</article>
+
+<article class="project-item">
+
+  <button class="project-header"
+          type="button"
+          aria-expanded="false"
+          aria-controls="project-producao">
+
+    <span class="project-number"></span>
+
+    <span class="project-heading">
+
+      <span class="project-title">
+        Monitoramento de Produção
+      </span>
+
+      <span class="project-summary">
+        Acompanhamento de performance e rastreabilidade de lotes
+      </span>
+
+    </span>
+
+    <span class="project-toggle"></span>
+
+  </button>
+
+  <div class="project-body" id="project-producao" inert>
+
+    <div class="project-clip">
+
+      <div class="project-details">
+
+        <div class="project-image">
+          <img src="Imagens_Projetos/Contagem_Frango.png"
+               alt="Sistema de monitoramento de produção e lotes"
+               loading="lazy">
+        </div>
+
+        <div class="project-info">
+
+          <p>
+            Sistema desenvolvido para monitoramento de desempenho
+            e produtividade em diferentes etapas de um processo
+            industrial, integrando múltiplos sensores de contagem
+            em uma interface centralizada.
+          </p>
+
+          <p>
+            A aplicação permite acompanhar indicadores de
+            produtividade em tempo real, relacionando os dados
+            coletados aos respectivos lotes de produção e
+            possibilitando identificar sua localização e situação
+            ao longo do processo produtivo.
+          </p>
+
+          <p>
+            Cada etapa apresenta informações individuais dos lotes,
+            incluindo identificadores, quantidade de produtos
+            contabilizados, horário de início, tempo acumulado
+            de processamento e status de conclusão.
+          </p>
+
+          <p>
+            A organização visual das etapas e a correlação dos
+            dados entre diferentes pontos de medição facilitam
+            a identificação de divergências de contagem,
+            possíveis gargalos operacionais e variações de
+            desempenho ao longo da linha de produção.
+          </p>
+
+          <div class="project-tags">
+            <span>Node-RED</span>
+            <span>Vue.js</span>
+            <span>JavaScript</span>
+            <span>HTML</span>
+            <span>CSS</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</article>
+
+<article class="project-item">
+
+  <button class="project-header"
+          type="button"
+          aria-expanded="false"
+          aria-controls="project-portfolio">
+
+    <span class="project-number"></span>
+
+    <span class="project-heading">
+
+      <span class="project-title">
+        Portfólio Profissional
+      </span>
+
+      <span class="project-summary">
+        Website pessoal e apresentação de projetos
+      </span>
+
+    </span>
+
+    <span class="project-toggle"></span>
+
+  </button>
+
+  <div class="project-body" id="project-portfolio" inert>
+
+    <div class="project-clip">
+
+      <div class="project-details">
+
+        <div class="project-image">
+          <img src="Imagens_Projetos/Portfolio.png"
+               alt="Interface do portfólio profissional"
+               loading="lazy">
+        </div>
+
+        <div class="project-info">
+
+          <p>
+            Website pessoal desenvolvido para apresentação
+            de trajetória profissional, áreas de atuação,
+            competências técnicas e projetos de desenvolvimento
+            de software e automação industrial.
+          </p>
+
+          <p>
+            A interface possui identidade visual própria,
+            layout responsivo, navegação lateral com identificação
+            dinâmica da seção ativa, animações personalizadas
+            e elementos interativos desenvolvidos com tecnologias
+            web nativas, sem a utilização de frameworks.
+          </p>
+
+          <p>
+            O portfólio conta também com uma biblioteca de
+            componentes de interface, denominada UI Lab,
+            destinada à apresentação de soluções reutilizáveis
+            desenvolvidas para diferentes aplicações.
+          </p>
+
+          <p>
+            O projeto possui versionamento através do Git
+            e hospedagem na plataforma GitHub Pages, sendo
+            atualizado continuamente conforme a evolução
+            profissional e o desenvolvimento de novas soluções.
+          </p>
+
+          <div class="project-tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Git</span>
+            <span>GitHub Pages</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</article>
+
+  </div>
+
+</section>
+
+<section id="ui-lab">
+
+  <h2>UI Lab</h2>
+
+  <p class="lab-intro">
+    Uma coleção de componentes, visualizações de dados
+    e experimentos de interface desenvolvidos para
+    diferentes aplicações.
+  </p>
+
+  <div class="lab-layout">
+
+    <!-- LISTA DE COMPONENTES -->
+
+    <div class="lab-list">
+<button class="lab-item"
+        type="button"
+        data-title="Monitoramento de Contaminação LiDAR"
+        data-image="Imagens_Componentes/Contamination.png"
+        data-tech="Vue.js, SVG, JavaScript, Node-RED"
+        data-description="Componente desenvolvido para monitorar a contaminação do scanner LiDAR LMS511 da SICK. A interface representa seis áreas de detecção independentes, utilizando a cor verde para indicar regiões livres de contaminação e vermelho para regiões contaminadas, facilitando a identificação visual das áreas que necessitam de limpeza."
+        aria-pressed="false">
+
+  <span class="lab-number"></span>
+
+  <span class="lab-heading">
+
+    <span class="lab-title">
+      Monitoramento de Contaminação LiDAR
+    </span>
+
+    <span class="lab-technology">
+      Vue.js · SVG · JavaScript · Node-RED
+    </span>
+
+  </span>
+
+</button>
+
+<button class="lab-item"
+        type="button"
+        data-title="Visualizador de Inspeção de Produtos"
+        data-image="Imagens_Componentes/Correia.png"
+        data-tech="Vue.js, CSS, JavaScript, Node-RED"
+        data-description="Componente desenvolvido para representar os resultados de um sistema de inspeção industrial em correias transportadoras com múltiplas fileiras de produtos. A linha vermelha representa o laser de inspeção, enquanto animações reproduzem o deslocamento dos produtos ao longo da esteira. Os produtos aprovados são representados em verde e os que apresentam defeitos em vermelho."
+        aria-pressed="false">
+
+  <span class="lab-number"></span>
+
+  <span class="lab-heading">
+
+    <span class="lab-title">
+      Visualizador de Inspeção de Produtos
+    </span>
+
+    <span class="lab-technology">
+      Vue.js · CSS · JavaScript · Node-RED
+    </span>
+
+  </span>
+
+</button>
+      
+
+<button class="lab-item"
+        type="button"
+        data-title="Configurador de Comunicação com PLC"
+        data-image="Imagens_Componentes/Configuração PLC.png"
+        data-tech="Vue.js, CSS, JavaScript, Node-RED"
+        data-description="Componente desenvolvido para facilitar a integração entre dispositivos provedores de dados e controladores lógicos programáveis (PLCs). Permite selecionar diferentes protocolos Fieldbus, adaptar dinamicamente as configurações de comunicação e mapear os dados disponíveis dos sensores para seus respectivos endereços ou tags no PLC."
+        aria-pressed="false">
+
+  <span class="lab-number"></span>
+
+  <span class="lab-heading">
+
+    <span class="lab-title">
+      Configurador de Comunicação com PLC
+    </span>
+
+    <span class="lab-technology">
+      Vue.js · CSS · JavaScript · Node-RED
+    </span>
+
+  </span>
+
+</button>
+
+
+<button class="lab-item"
+        type="button"
+        data-title="Gerenciador de Receitas com Controle de Acesso"
+        data-image="Imagens_Componentes/Dropdown safe.png"
+        data-tech="Vue.js, CSS, JavaScript, Node-RED"
+        data-description="Componente desenvolvido para criação, seleção e gerenciamento de receitas em interfaces industriais. Permite armazenar conjuntos de configurações e recuperá-los de acordo com a necessidade da aplicação. Possui um mecanismo de bloqueio e desbloqueio mediante autenticação, restringindo operações de gerenciamento, como adição, exclusão e alteração de receitas, a usuários autorizados."
+        aria-pressed="false">
+
+  <span class="lab-number"></span>
+
+  <span class="lab-heading">
+
+    <span class="lab-title">
+      Gerenciador de Receitas com Controle de Acesso
+    </span>
+
+    <span class="lab-technology">
+      Vue.js · CSS · JavaScript · Node-RED
+    </span>
+
+  </span>
+
+</button>
+
+<button class="lab-item"
+        type="button"
+        data-title="Indicadores de Desempenho de Processo"
+        data-image="Imagens_Componentes/Gauges e imagem.png"
+        data-tech="Vue.js, CSS, JavaScript, Node-RED"
+        data-description="Componente personalizável desenvolvido para monitoramento visual de indicadores de desempenho e produtividade em processos industriais. Combina indicadores gráficos radiais (gauges) e valores numéricos atualizados em tempo real com uma representação ilustrativa do processo monitorado. Sua estrutura permite personalizar imagens, grandezas, unidades de medida e indicadores de acordo com a aplicação."
+        aria-pressed="false">
+
+  <span class="lab-number"></span>
+
+  <span class="lab-heading">
+
+    <span class="lab-title">
+      Indicadores de Desempenho de Processo
+    </span>
+
+    <span class="lab-technology">
+      Vue.js · CSS · JavaScript · Node-RED
+    </span>
+
+  </span>
+
+</button>
+
+
+<button class="lab-item"
+        type="button"
+        data-title="Monitoramento de Lotes de Produção"
+        data-image="Imagens_Componentes/Lista de cards.png"
+        data-tech="Vue.js, CSS, JavaScript, Node-RED"
+        data-description="Componente desenvolvido para acompanhamento de lotes de produção por meio de cards dinâmicos e personalizáveis. Permite visualizar as tags de identificação de cada lote, indicadores de produção, horário de início, tempo acumulado e status operacional."
+        aria-pressed="false">
+
+  <span class="lab-number"></span>
+
+  <span class="lab-heading">
+
+    <span class="lab-title">
+      Monitoramento de Lotes de Produção
+    </span>
+
+    <span class="lab-technology">
+      Vue.js · CSS · JavaScript · Node-RED
+    </span>
+
+  </span>
+
+</button>
+
+
+<button class="lab-item"
+        type="button"
+        data-title="Mapa Interativo de Dispositivos"
+        data-image="Imagens_Componentes/Mapa Sensores.png"
+        data-tech="Vue.js, CSS, JavaScript, Node-RED"
+        data-description="Componente interativo desenvolvido para mapeamento e monitoramento de dispositivos em ambientes industriais. Permite utilizar imagens personalizadas para representar o ambiente operacional e posicionar marcadores associados a cada equipamento. Os marcadores apresentam inicialmente o status geral do dispositivo e expandem ao passar o mouse, revelando informações detalhadas por meio de gauges, gráficos, indicadores LED, imagens e textos. O componente conta também com uma lista centralizada de falhas, facilitando a identificação de irregularidades e o diagnóstico de equipamentos."
+        aria-pressed="false">
+
+  <span class="lab-number"></span>
+
+  <span class="lab-heading">
+
+    <span class="lab-title">
+      Mapa Interativo de Dispositivos
+    </span>
+
+    <span class="lab-technology">
+      Vue.js · CSS · JavaScript · Node-RED
+    </span>
+
+  </span>
+
+</button>
+
+<button class="lab-item"
+        type="button"
+        data-title="Gerador Dinâmico de Formulários"
+        data-image="Imagens_Componentes/Modal Configuração.png"
+        data-tech="Vue.js, CSS, JavaScript, Node-RED"
+        data-description="Componente desenvolvido para geração dinâmica de formulários em janelas modais, destinado ao cadastro de informações e à configuração de aplicações. Permite personalizar a quantidade de campos, os tipos de entrada, títulos, valores iniciais e parâmetros obrigatórios. Suporta diferentes formas de interação, como campos de texto, entradas numéricas, caixas de seleção e listas de opções."
+        aria-pressed="false">
+
+  <span class="lab-number"></span>
+
+  <span class="lab-heading">
+
+    <span class="lab-title">
+      Gerador Dinâmico de Formulários
+    </span>
+
+    <span class="lab-technology">
+      Vue.js · CSS · JavaScript · Node-RED
+    </span>
+
+  </span>
+
+</button>
+
+
+<button class="lab-item"
+        type="button"
+        data-title="Controle de Acesso e Autenticação"
+        data-image="Imagens_Componentes/Modal Login.png"
+        data-tech="Vue.js, CSS, JavaScript, Node-RED"
+        data-description="Componente reutilizável desenvolvido para controle de acesso a funcionalidades e operações de uma interface. Permite restringir determinadas ações e solicitar a autenticação do usuário por meio de uma janela modal. A partir da validação das credenciais e permissões cadastradas, o componente sinaliza a autorização ou a recusa da operação solicitada. Sua estrutura permite integrar o controle de acesso a diferentes componentes e funcionalidades da aplicação, sem a necessidade de desenvolver interfaces de autenticação individuais."
+        aria-pressed="false">
+
+  <span class="lab-number"></span>
+
+  <span class="lab-heading">
+
+    <span class="lab-title">
+      Controle de Acesso e Autenticação
+    </span>
+
+    <span class="lab-technology">
+      Vue.js · CSS · JavaScript · Node-RED
+    </span>
+
+  </span>
+
+</button>
+
+<button class="lab-item"
+        type="button"
+        data-title="Indicador de Temperatura Personalizável"
+        data-image="Imagens_Componentes/Termperature.png"
+        data-tech="Vue.js, CSS, JavaScript, Node-RED"
+        data-description="Componente gráfico desenvolvido para monitoramento de temperatura em tempo real, utilizando uma representação visual no formato de termômetro. Permite personalizar os limites da escala, as faixas de temperatura e suas respectivas cores. Apresenta também o valor numérico da temperatura medida, complementando a representação gráfica."
+        aria-pressed="false">
+
+  <span class="lab-number"></span>
+
+  <span class="lab-heading">
+
+    <span class="lab-title">
+      Indicador de Temperatura Personalizável
+    </span>
+
+    <span class="lab-technology">
+      Vue.js · CSS · JavaScript · Node-RED
+    </span>
+
+  </span>
+
+</button>
+
+<button class="lab-item"
+        type="button"
+        data-title="Prumo Eletrônico Configurável"
+        data-image="Imagens_Componentes/Prumo.png"
+        data-tech="Vue.js, SVG, CSS, JavaScript, Node-RED"
+        data-description="Componente desenvolvido para monitoramento de inclinação em dois eixos, utilizando dados provenientes de inclinômetros para simular digitalmente o comportamento de um prumo. Permite configurar zonas de alerta e perigo, limites de medição, resolução da escala e dimensões dos elementos gráficos. Suporta transformações de rotação e espelhamento, acompanhadas por uma representação ilustrativa da orientação do objeto monitorado. Conta com temas de exibição, compensação de desvios, controle de gravação dos dados e personalização da identidade visual por meio de imagens e logotipos."
+        aria-pressed="false">
+
+  <span class="lab-number"></span>
+
+  <span class="lab-heading">
+
+    <span class="lab-title">
+      Prumo Eletrônico Configurável
+    </span>
+
+    <span class="lab-technology">
+      Vue.js · SVG · CSS · JavaScript · Node-RED
+    </span>
+
+  </span>
+
+</button>
+
+    </div>
+
+    <!-- PAINEL COMPARTILHADO -->
+
+    <div class="lab-preview">
+
+      <div class="lab-preview-header">
+        <span>PREVIEW</span>
+        <i class="fa-regular fa-image"></i>
+      </div>
+
+      <div class="lab-preview-content">
+
+        <div class="lab-image">
+
+          <img id="lab-image" alt="" hidden>
+
+          <span id="lab-image-placeholder">
+            Imagem indisponível
+          </span>
+
+        </div>
+
+        <div class="lab-info">
+
+          <h3 id="lab-title"></h3>
+
+          <p id="lab-description"></p>
+
+          <div class="lab-tags" id="lab-tags"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
       </div>
     </main>
   </div>

@@ -89,21 +89,7 @@ ul li {
     padding: 5.5rem 20px;
   }
 }
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(
-    circle at top left,
-    rgba(255, 255, 255, 0.08),
-    transparent 40%
-  );
-  pointer-events: none;
-  z-index: 0;
-}
+
 @media (max-width: 767px) {
   body::before {
     display: none;
@@ -113,220 +99,682 @@ body::before {
 /* ========================================
    5. SEÇÃO: HABILIDADES
 ======================================== */
+
 #habilidades {
   margin-top: 3rem;
 }
-.habilidades-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-top: 1.5rem;
-}
-.habilidade {
-  background-color: #1e293b;
-  padding: 1rem;
-  border-radius: 12px;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 120px;
-  height: 120px;
-  position: relative;
-}
-.habilidade img {
-  width: 70px;
-  height: 70px;
-  transition: transform 0.3s ease;
-}
-.habilidade:hover {
-  background-color: #334155;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
-  transform: scale(1.05);
-}
-.habilidade:hover img {
-  transform: scale(1.2);
-}
+
+/* Categorias */
+
 .categoria-habilidade {
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.8rem;
 }
 
 .categoria-habilidade h3 {
-  color: #18c4cf;
+
+  color: var(--accent);
+
   font-size: 1.2rem;
+  font-weight: 600;
 
   display: flex;
   align-items: center;
+
   gap: 12px;
+
+  width: 100%;
+  max-width: 550px;
+
+  margin-bottom: 0.9rem;
+
 }
 
 .categoria-habilidade h3::after {
+
   content: "";
+
   flex: 1;
-  height: 2px;
+  height: 1px;
 
   background: linear-gradient(
     to right,
-    #18c4cf,
-    rgba(24,196,207,0)
+    var(--accent),
+    transparent
   );
+
 }
-.skill-info {
 
-  position: absolute;
-  bottom: -32px;
-  left: 50%;
+/* Container das habilidades */
 
-  transform: translateX(-50%);
-
-  text-align: center;
-
-  opacity: 0;
-  transition: 0.25s ease;
-}
-.habilidade:hover .skill-info {
-  opacity: 1;
-}
-.skill-name {
-
-  font-size: 0.8rem;
-  color: #cbd5e1;
-
-  display: block;
-  margin-bottom: 4px;
-
-  text-align: center;
-}
-.skill-level {
+.habilidades-container {
 
   display: flex;
-  justify-content: center;
-  gap: 4px;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
 }
-.dot {
+
+/* Cartões individuais */
+
+.habilidade {
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 9px 14px;
+
+  background: var(--bg-secondary);
+
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+
+  color: var(--text-primary);
+
+  font-size: 0.9rem;
+  font-weight: 400;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+
+}
+
+/* Bolinha colorida */
+
+.habilidade::before {
+
+  content: "";
 
   width: 8px;
   height: 8px;
 
   border-radius: 50%;
 
-  background: #334155;
-}
-.dot.active {
-  background: #18c4cf;
-}
-.dot.half {
+  background: var(--skill-color, var(--accent));
 
-  background: linear-gradient(
-    to right,
-    #18c4cf 50%,
-    #334155 50%
-  );
+  flex-shrink: 0;
+
 }
+
+/* Interação */
+
+.habilidade:hover {
+
+  background: #1b2c40;
+
+  border-color: var(--skill-color, var(--accent));
+
+  transform: translateY(-2px);
+
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .habilidade {
+    transition: none;
+  }
+
+  .habilidade:hover {
+    transform: none;
+  }
+
+}
+
 /* ========================================
-   6. SEÇÃO: EXPERIÊNCIA (TIMELINE)
+   HABILIDADES - NIVEL DE CONHECIMENTO
 ======================================== */
-#experiencia {
-  margin-top: 4rem;
-}
-.timeline {
+
+.habilidade {
   position: relative;
-  padding-left: 30px;
 }
-.timeline::before {
-  content: '';
+
+/* Posicionamento do indicador */
+
+.skill-rating {
+
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 2px;
-  height: 0;
-  background-color: #94a3b4;
-  transition: height 1.5s ease-out;
-}
-.timeline.animada::before {
-  height: 100%;
-}
-.timeline-item {
-  margin-bottom: 2rem;
-  position: relative;
-  padding-left: 1rem;
+
+  left: 9px;
+  right: 9px;
+  bottom: 3px;
+
+  height: 4px;
+
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
+
 }
-.timeline-item.visivel {
-  opacity: 1;
-  transform: translateY(0);
+
+/* Barra segmentada */
+
+.rating-dots {
+
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  background: #334155;
+
+  mask-image: repeating-linear-gradient(
+    to right,
+    transparent 0% 1.5%,
+    #000 1.5% 18.5%,
+    transparent 18.5% 20%
+  );
+
 }
-.timeline-point {
-  width: 14px;
-  height: 14px;
-  background-color: #18c4cf;
-  border-radius: 50%;
+
+/* Preenchimento da nota */
+
+.rating-dots::after {
+
+  content: "";
+
   position: absolute;
-  left: -8px;
-  top: 4px;
+
+  top: 0;
+  left: 0;
+
+  height: 100%;
+
+  width: clamp(
+    0%,
+    calc(var(--level, 0) * 20%),
+    100%
+  );
+
+  background: var(--skill-color, var(--accent));
+
 }
-.timeline-content h3 {
-  color: white;
-  font-size: 1.2rem;
-  margin-bottom: 0.3rem;
+
+/* Exibição durante o hover */
+
+.habilidade:hover .skill-rating,
+.habilidade:focus-visible .skill-rating {
+
+  opacity: 1;
+  visibility: visible;
+
 }
-.timeline-content .cargo {
-  color: #94a3b4;
-  font-style: italic;
-  font-size: 0.95rem;
-  margin-bottom: 0.5rem;
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .skill-rating {
+    transition: none;
+  }
+
 }
-.timeline-content p {
-  color: #94a3b4;
-  line-height: 1.5;
-}
+
 /* ========================================
    7. PROJETOS
 ======================================== */
+
 #projetos {
+
   margin-top: 4rem;
+
+  --project-number-width: 35px;
+  --project-gap: 18px;
+  --project-animation-time: 0.4s;
+
 }
-.card-projeto {
-  display: flex;
-  flex-direction: row;
-  background-color: #1e293b;
-  border-radius: 12px;
-  overflow: hidden;
-  margin-bottom: 2rem;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+
+/* Lista de projetos */
+
+.projects-list {
+
+  counter-reset: project-counter;
+
 }
-.card-imagem img {
+
+/* Projeto individual */
+
+.project-item {
+
+  counter-increment: project-counter;
+
+  border-bottom: 1px solid var(--border-color);
+
+  transition: border-color 0.3s ease;
+
+}
+
+/* Cabeçalho clicável */
+
+.project-header {
+
+  display: grid;
+
+  grid-template-columns:
+    var(--project-number-width)
+    minmax(0, 1fr)
+    24px;
+
+  align-items: center;
+
+  gap: var(--project-gap);
+
   width: 100%;
-  max-width: 300px;
-  height: auto;
-  object-fit: contain;
+
+  padding: 22px 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: var(--text-primary);
+
+  font-family: inherit;
+
+  text-align: left;
+
+  cursor: pointer;
+
+}
+
+/* Numeração automática */
+
+.project-number {
+
+  color: var(--text-muted);
+
+  font-size: 0.9rem;
+
+  transition: color 0.25s ease;
+
+}
+
+.project-number::before {
+
+  content: counter(project-counter, decimal-leading-zero);
+
+}
+
+/* Nome e descrição resumida */
+
+.project-heading {
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+}
+
+.project-title {
+
+  color: var(--text-primary);
+
+  font-size: 1.2rem;
+  font-weight: 600;
+
+  transition: color 0.25s ease;
+
+}
+
+.project-summary {
+
+  color: var(--text-secondary);
+
+  font-size: 0.9rem;
+
+  line-height: 1.5;
+
+}
+
+/* Ícone de expansão */
+
+.project-toggle {
+
+  position: relative;
+
+  width: 20px;
+  height: 20px;
+
+  color: var(--text-muted);
+
+  transition: color 0.25s ease;
+
+}
+
+.project-toggle::before,
+.project-toggle::after {
+
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 16px;
+  height: 2px;
+
+  background: currentColor;
+
+  border-radius: 2px;
+
+  transform: translate(-50%, -50%);
+
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+
+}
+
+.project-toggle::after {
+
+  transform:
+    translate(-50%, -50%)
+    rotate(90deg);
+
+}
+
+/* Hover */
+
+.project-header:hover .project-title,
+.project-header:hover .project-number,
+.project-header:hover .project-toggle {
+
+  color: var(--accent);
+
+}
+
+.project-header:focus-visible {
+
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+
+  border-radius: 4px;
+
+}
+
+/* Projeto aberto */
+
+.project-item.active {
+
+  border-color: var(--accent);
+
+}
+
+.project-item.active .project-title,
+.project-item.active .project-number,
+.project-item.active .project-toggle {
+
+  color: var(--accent);
+
+}
+
+.project-item.active .project-toggle::after {
+
+  transform:
+    translate(-50%, -50%)
+    rotate(0deg);
+
+  opacity: 0;
+
+}
+/* ========================================
+   PROJETOS - EXPANSAO
+======================================== */
+
+/* Estado fechado */
+
+.project-body {
+
+  display: grid;
+
+  grid-template-rows: 0fr;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    grid-template-rows var(--project-animation-time) ease,
+    opacity 0.3s ease,
+    visibility var(--project-animation-time);
+
+}
+
+/* Estado aberto */
+
+.project-item.active .project-body {
+
+  grid-template-rows: 1fr;
+
+  opacity: 1;
+  visibility: visible;
+
+}
+
+.project-clip {
+
+  min-height: 0;
+
+  overflow: hidden;
+
+}
+
+/* Organização dos detalhes */
+
+.project-details {
+
+  display: grid;
+
+  grid-template-columns: 45% minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 24px;
+
+  margin-left: calc(
+    var(--project-number-width) +
+    var(--project-gap)
+  );
+
+  padding-top: 5px;
+  padding-bottom: 25px;
+
+}
+
+/* Imagem */
+
+.project-image {
+
+  aspect-ratio: 16 / 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+
+  background: var(--bg-secondary);
+
+  transition: border-color 0.3s ease;
+
+}
+
+.project-image img {
+
   display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  transform: scale(1.05);
+
+  transition: transform 0.5s ease;
+
 }
-.card-conteudo {
-  padding: 1.5rem;
-  flex: 1;
+
+.project-item.active .project-image img {
+
+  transform: scale(1);
+
 }
-.card-conteudo h3 {
-  color: white;
-  font-size: 1.4rem;
-  margin-bottom: 0.5rem;
+
+.project-image:hover {
+
+  border-color: var(--accent);
+
 }
-.card-conteudo p {
-  color: #cbd5e1;
+
+.project-image:hover img {
+
+  transform: scale(1.04);
+
 }
-.tags {
+
+/* Informações */
+
+.project-info p {
+
+  color: var(--text-secondary);
+
+  font-size: 0.95rem;
+
+  line-height: 1.7;
+
+  margin-bottom: 15px;
+
+}
+
+/* Tecnologias utilizadas */
+
+.project-tags {
+
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+
+  gap: 7px;
+
 }
-.tags span {
-  background-color: rgba(9, 77, 81, 0.3);
-  color: #18c4cf;
-  padding: 0.3rem 0.75rem;
-  border-radius: 8px;
-  font-size: 1rem;
+
+.project-tags span {
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 5px 9px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+
+  background: var(--bg-secondary);
+
+  color: var(--text-secondary);
+
+  font-size: 0.75rem;
+
+  transition: border-color 0.25s ease;
+
+}
+
+.project-tags span::before {
+
+  content: "";
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--tag-color, var(--accent));
+
+  flex-shrink: 0;
+
+}
+
+.project-tags span:hover {
+
+  border-color: var(--tag-color, var(--accent));
+
+}
+
+/* ========================================
+   PROJETOS - RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 600px) {
+
+  #projetos {
+
+    --project-number-width: 24px;
+    --project-gap: 12px;
+
+  }
+
+  .project-header {
+
+    padding: 18px 0;
+
+  }
+
+  .project-title {
+
+    font-size: 1.05rem;
+
+  }
+
+  .project-summary {
+
+    font-size: 0.8rem;
+
+  }
+
+  .project-details {
+
+    grid-template-columns: 1fr;
+
+    margin-left: 0;
+
+    gap: 16px;
+
+  }
+
+  .project-info p {
+
+    font-size: 0.9rem;
+
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #projetos *,
+  #projetos *::before,
+  #projetos *::after {
+
+    transition: none !important;
+
+  }
+
 }
 /* ========================================
    8. REDES SOCIAIS
@@ -352,4 +800,1776 @@ body::before {
   .social-icons {
     display: none;
   }
+}
+
+/* ========================================
+   9. ONDA DECORATIVA - SIDEBAR
+======================================== */
+
+.sidebar-wave {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+
+  .sidebar-wave {
+
+    display: block;
+
+    position: absolute;
+
+    left: 0;
+    bottom: 85px;
+
+    width: 100%;
+    height: 210px;
+
+    opacity: 0.85;
+
+    pointer-events: none;
+    z-index: 0;
+
+  }
+
+.sidebar-wave canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+  .sidebar header {
+
+    position: relative;
+    z-index: 1;
+
+  }
+
+}
+
+/* Oculta a decoração em telas muito baixas */
+
+@media (max-height: 650px) {
+
+  .sidebar-wave {
+    display: none;
+  }
+
+}
+
+/* ========================================
+   PORTFÓLIO 2.0 - IDENTIDADE VISUAL
+======================================== */
+
+:root {
+
+  --bg-primary: #091425;
+  --bg-sidebar: #0b1829;
+  --bg-secondary: #142335;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #a8b6c8;
+  --text-muted: #64748b;
+
+  --accent: #40dce9;
+  --border-color: #2c4054;
+
+  --font-primary: "Lora", Georgia, serif;
+
+}
+
+body {
+
+  font-family: var(--font-primary);
+  background-color: var(--bg-primary);
+
+  -webkit-font-smoothing: antialiased;
+
+}
+
+/* ========================================
+   SIDEBAR - ESTRUTURA
+======================================== */
+
+.sidebar {
+
+  position: relative;
+
+}
+
+.sidebar-header {
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 100%;
+
+}
+
+/* ========================================
+   SIDEBAR - APRESENTAÇÃO
+======================================== */
+
+.sidebar-eyebrow {
+
+  display: block;
+
+  color: var(--accent);
+
+  font-size: 0.7rem;
+  font-weight: 600;
+
+  text-transform: uppercase;
+  letter-spacing: 3px;
+
+  margin-bottom: 1.5rem;
+
+}
+
+.sidebar .Titulo {
+
+  color: var(--text-primary);
+
+  font-size: clamp(2rem, 2.7vw, 3rem);
+  font-weight: 700;
+
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+
+  margin-bottom: 0.6rem;
+
+}
+
+.sidebar-role {
+
+  color: var(--text-primary);
+
+  font-size: 1.4rem;
+  font-weight: 500;
+
+  margin-bottom: 1.4rem;
+
+}
+
+.sidebar-description {
+
+  color: var(--text-secondary);
+
+  font-size: 0.95rem;
+  line-height: 1.8;
+
+  max-width: 320px;
+
+  margin-bottom: 1.5rem;
+
+}
+
+/* ========================================
+   SIDEBAR - CURRÍCULO
+======================================== */
+
+.sidebar-resume {
+
+  display: inline-flex;
+  align-items: center;
+
+  align-self: flex-start;
+
+  gap: 10px;
+
+  padding: 12px 18px;
+
+  background-color: rgba(30, 41, 59, 0.6);
+
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+
+  color: var(--text-primary);
+
+  font-size: 0.85rem;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+
+}
+
+.sidebar-resume i {
+
+  color: var(--accent);
+
+  font-size: 0.85rem;
+
+}
+
+.sidebar-resume:hover {
+
+  background-color: var(--bg-secondary);
+
+  border-color: var(--accent);
+
+  color: var(--accent);
+
+  transform: none;
+
+}
+
+/* ========================================
+   SIDEBAR - NAVEGAÇÃO
+======================================== */
+
+.sidebar-nav {
+
+  margin-top: 2.5rem;
+  margin-bottom: 1.5rem;
+
+}
+
+.sidebar-nav ul {
+
+  margin: 0;
+  padding: 0;
+
+}
+
+.sidebar-nav li {
+
+  margin: 0;
+
+}
+
+.sidebar-nav a {
+
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  width: fit-content;
+
+  padding: 10px 0;
+
+  color: var(--text-secondary);
+
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  transition: color 0.25s ease;
+
+}
+
+.sidebar-nav a::before {
+
+  content: "";
+
+  width: 22px;
+  height: 1px;
+
+  background-color: var(--text-muted);
+
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a:focus-visible,
+.sidebar-nav a.active {
+
+  color: var(--accent);
+
+  transform: none;
+
+}
+
+.sidebar-nav a:hover::before,
+.sidebar-nav a:focus-visible::before,
+.sidebar-nav a.active::before {
+
+  width: 48px;
+  height: 2px;
+
+  background-color: var(--accent);
+
+}
+
+/* ========================================
+   SIDEBAR - ONDA ANIMADA
+======================================== */
+
+.sidebar-wave {
+
+  display: none;
+
+  position: relative;
+
+  left: auto;
+  bottom: auto;
+
+  width: 100%;
+  height: 210px;
+
+  flex-shrink: 0;
+
+  margin-top: auto;
+
+  opacity: 0.85;
+
+  pointer-events: none;
+
+}
+
+.sidebar-wave canvas {
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+}
+
+/* ========================================
+   SIDEBAR - RODAPÉ
+======================================== */
+
+.sidebar-footer {
+
+  padding-top: 1.25rem;
+
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+
+}
+
+.sidebar-footer .social-icons {
+
+  position: static;
+
+  display: flex;
+  align-items: center;
+
+  gap: 20px;
+
+  margin-bottom: 1rem;
+
+}
+
+.sidebar-footer .social-icons a {
+
+  color: var(--text-secondary);
+
+  font-size: 1.5rem;
+
+  padding: 0;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+
+}
+
+.sidebar-footer .social-icons a:hover {
+
+  color: var(--accent);
+
+  transform: translateY(-3px);
+
+}
+
+.sidebar-copyright {
+
+  color: var(--text-muted);
+
+  font-size: 0.7rem;
+
+}
+
+/* ========================================
+   SIDEBAR - DESKTOP
+======================================== */
+
+@media (min-width: 1024px) {
+
+  .sidebar {
+
+    position: sticky;
+    top: 0;
+
+    height: 100vh;
+    height: 100dvh;
+
+    padding: clamp(2rem, 7vh, 5.5rem) 40px 24px;
+
+    overflow-y: auto;
+
+    scrollbar-width: none;
+
+  }
+
+  .sidebar::-webkit-scrollbar {
+
+    display: none;
+
+  }
+
+  .sidebar-wave {
+
+    display: block;
+
+    height: clamp(120px, 23vh, 210px);
+
+  }
+
+  .sidebar-footer {
+
+    margin-top: 12px;
+
+  }
+
+}
+
+/* ========================================
+   SIDEBAR - MOBILE
+======================================== */
+
+@media (max-width: 1023px) {
+
+  .sidebar {
+
+    padding: 40px 24px;
+
+  }
+
+  .sidebar-wave {
+
+    display: none;
+
+  }
+
+}
+
+/* ========================================
+   JANELAS COM ALTURA REDUZIDA
+======================================== */
+
+@media (min-width: 1024px) and (max-height: 750px) {
+
+  .sidebar-nav {
+
+    margin-top: 1.5rem;
+
+  }
+
+  .sidebar-nav a {
+
+    padding: 7px 0;
+
+  }
+
+  .sidebar-wave {
+
+    height: 120px;
+
+  }
+
+}
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sidebar-nav a,
+  .sidebar-nav a::before,
+  .sidebar-resume,
+  .sidebar-footer .social-icons a {
+
+    transition: none;
+
+  }
+
+}
+
+/* ========================================
+   ILUMINAÇÃO AMBIENTE
+======================================== */
+
+body::before {
+  content: none;
+}
+
+body {
+
+  background:
+
+    radial-gradient(
+      ellipse at top right,
+      rgba(24, 150, 200, 0.09),
+      transparent 35%
+    ),
+
+    var(--bg-primary);
+
+  background-attachment: fixed;
+
+}
+
+.sidebar {
+
+  background:
+
+    radial-gradient(
+      ellipse at top left,
+      rgba(24, 196, 207, 0.14),
+      transparent 35%
+    ),
+
+    var(--bg-sidebar);
+
+}
+
+/* ========================================
+   PROPORÇÕES DO LAYOUT
+======================================== */
+
+@media (min-width: 1024px) {
+
+  body {
+    overflow: hidden;
+  }
+
+  .container {
+
+    height: 100vh;
+    height: 100dvh;
+
+    max-width: none;
+
+    padding: 0;
+    margin: 0;
+    gap: 0;
+
+  }
+
+  .sidebar {
+
+    flex: 0 0 28%;
+
+    width: 28%;
+
+    padding:
+      clamp(30px, 6vh, 60px)
+      clamp(28px, 4vw, 64px)
+      24px;
+
+    border-right:
+      1px solid rgba(148, 163, 184, 0.10);
+
+  }
+
+  .conteudo {
+
+    flex: 1;
+
+    width: auto;
+    min-width: 0;
+
+    height: 100%;
+
+    padding: 40px 48px;
+
+    overflow-y: auto;
+    scroll-behavior: smooth;
+
+  }
+
+}
+
+.sidebar .Titulo {
+
+  font-size: clamp(2.2rem, 3.4vw, 3.5rem);
+
+  font-weight: 700;
+
+  line-height: 1.12;
+
+  letter-spacing: -0.025em;
+
+  margin-bottom: 0.8rem;
+
+}
+
+.sidebar-role {
+
+  color: var(--text-secondary);
+
+  font-size: 1.5rem;
+  font-weight: 600;
+
+}
+
+.sidebar-description {
+
+  color: var(--text-secondary);
+
+  font-size: 0.95rem;
+  line-height: 1.7;
+
+}
+
+/* ========================================
+   MENU - DESTAQUE DA SECAO ATIVA
+======================================== */
+
+.sidebar-nav a {
+
+  text-transform: uppercase;
+
+  letter-spacing: 1px;
+
+  font-size: 0.85rem;
+
+  font-weight: 500;
+
+}
+
+.sidebar-nav a::before {
+
+  width: 22px;
+
+  height: 1px;
+
+  flex-shrink: 0;
+
+  background-color: var(--text-muted);
+
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+
+}
+
+.sidebar-nav a.active {
+
+  color: var(--accent);
+
+}
+
+.sidebar-nav a.active::before {
+
+  width: 48px;
+
+  height: 2px;
+
+  background-color: var(--accent);
+
+}
+
+.conteudo section {
+
+  scroll-margin-top: 40px;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sidebar-nav a::before {
+
+    transition: none;
+
+  }
+
+  html,
+  .conteudo {
+
+    scroll-behavior: auto;
+
+  }
+
+}
+
+/* ========================================
+   TITULOS PRINCIPAIS E DIVISORIAS
+======================================== */
+
+.conteudo section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  color: var(--text-primary);
+
+  font-size: 1.8rem;
+  font-weight: 700;
+
+  margin-bottom: 1.5rem;
+}
+
+.conteudo section > h2::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  background: var(--text-primary);
+  opacity: 0.5;
+  border-radius: 999px;
+}
+
+/* ========================================
+   ÁREAS DE ATUAÇÃO
+======================================== */
+
+#areas {
+  margin-top: 3rem;
+}
+
+.areas-container {
+
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  column-gap: 40px;
+  row-gap: 32px;
+
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+
+}
+
+/* Estrutura de cada área */
+
+.area-item {
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 20px;
+
+}
+
+/* Ícones */
+
+.area-icon {
+
+  color: var(--accent);
+
+  font-size: 1.5rem;
+
+  width: 38px;
+
+  flex-shrink: 0;
+
+  text-align: center;
+
+  padding-top: 4px;
+
+  transition: transform 0.3s ease;
+
+}
+
+/* Conteúdo */
+
+.area-content {
+
+  flex: 1;
+
+  min-width: 0;
+
+}
+
+.area-content h3 {
+
+  color: var(--text-primary);
+
+  font-size: 1.15rem;
+  font-weight: 600;
+
+  margin-bottom: 0.5rem;
+
+}
+
+.area-content p {
+
+  color: var(--text-secondary);
+
+  font-size: 0.95rem;
+  line-height: 1.7;
+
+  margin-bottom: 0;
+
+}
+
+/* Interação discreta */
+
+.area-item:hover .area-icon {
+
+  transform: translateY(-3px);
+
+}
+
+/* Responsividade */
+
+@media (max-width: 767px) {
+
+  .areas-container {
+
+    grid-template-columns: 1fr;
+
+    row-gap: 24px;
+
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .area-icon {
+    transition: none;
+  }
+
+  .area-item:hover .area-icon {
+    transform: none;
+  }
+
+}
+
+/* ========================================
+   EXPERIÊNCIA PROFISSIONAL
+======================================== */
+
+#experiencia {
+
+  margin-top: 4rem;
+
+  --career-line-width: 3px;
+  --career-dot-size: 14px;
+  --career-date-width: 112px;
+  --career-rail-width: 20px;
+  --career-gap: 16px;
+
+}
+
+/* Identificação da empresa */
+
+.career-company {
+
+  margin-left: calc(
+    var(--career-date-width) +
+    var(--career-rail-width) +
+    var(--career-gap) * 2
+  );
+
+  margin-bottom: 2rem;
+
+}
+
+.career-company h3 {
+
+  color: var(--text-primary);
+
+  font-size: 1.3rem;
+  font-weight: 600;
+
+  margin-bottom: 6px;
+
+}
+
+.career-company p {
+
+  color: var(--text-secondary);
+
+  font-size: 0.9rem;
+
+  margin-bottom: 0;
+
+}
+
+/* Estrutura da linha do tempo */
+
+.career-item {
+
+  display: grid;
+
+  grid-template-columns:
+    var(--career-date-width)
+    var(--career-rail-width)
+    minmax(0, 1fr);
+
+  column-gap: var(--career-gap);
+
+}
+
+/* Datas */
+
+.career-date {
+
+  color: var(--text-secondary);
+
+  font-size: 0.9rem;
+
+  text-align: right;
+
+  padding-top: 3px;
+
+  transition: color 0.25s ease;
+
+}
+
+/* Eixo vertical */
+
+.career-rail {
+
+  position: relative;
+
+}
+
+/* Segmentos da linha */
+
+.career-rail::after {
+
+  content: "";
+
+  position: absolute;
+
+  top: calc(5px + var(--career-dot-size) / 2);
+  left: 50%;
+
+  width: var(--career-line-width);
+  height: 100%;
+
+  transform: translateX(-50%);
+  transform-origin: top;
+
+  background: linear-gradient(
+    to bottom,
+    var(--accent),
+    var(--border-color)
+  );
+
+}
+
+/* Encerra a linha na última bolinha */
+
+.career-item:last-child .career-rail::after {
+
+  display: none;
+
+}
+
+/* Bolinhas */
+
+.career-dot {
+
+  box-sizing: border-box;
+
+  position: absolute;
+
+  top: 5px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: var(--career-dot-size);
+  height: var(--career-dot-size);
+
+  border: 2px solid var(--text-muted);
+  border-radius: 50%;
+
+  background: var(--bg-primary);
+
+  z-index: 1;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+}
+
+/* Cargo atual */
+
+.career-item.current .career-dot {
+
+  background: var(--accent);
+  border-color: var(--accent);
+
+  box-shadow: 0 0 12px rgba(64, 220, 233, 0.4);
+
+}
+
+.career-item.current .career-date {
+
+  color: var(--accent);
+
+}
+
+/* Conteúdo */
+
+.career-content {
+
+  min-width: 0;
+
+  padding-bottom: 32px;
+
+}
+
+.career-item:last-child .career-content {
+
+  padding-bottom: 0;
+
+}
+
+.career-content h3 {
+
+  color: var(--text-primary);
+
+  font-size: 1.15rem;
+  font-weight: 600;
+
+  margin-bottom: 8px;
+
+  transition: color 0.25s ease;
+
+}
+
+.career-content p {
+
+  color: var(--text-secondary);
+
+  font-size: 0.95rem;
+  line-height: 1.7;
+
+  margin-bottom: 0;
+
+}
+
+/* Interação com o mouse */
+
+.career-item:hover .career-dot {
+
+  background: var(--accent);
+  border-color: var(--accent);
+
+  box-shadow: 0 0 14px rgba(64, 220, 233, 0.5);
+
+}
+
+.career-item:hover .career-date,
+.career-item:hover .career-content h3 {
+
+  color: var(--accent);
+
+}
+
+/* ========================================
+   ANIMAÇÕES DA EXPERIÊNCIA
+======================================== */
+
+/* Entrada dos textos */
+
+.career-timeline.animate .career-content,
+.career-timeline.animate .career-date {
+
+  animation: careerReveal 0.55s ease both;
+
+  animation-delay: var(--delay, 0s);
+
+}
+
+/* Desenho progressivo da linha */
+
+.career-timeline.animate .career-rail::after {
+
+  animation: careerLineDraw 0.4s ease both;
+
+  animation-delay: var(--delay, 0s);
+
+}
+
+/* Entrada das bolinhas */
+
+.career-timeline.animate .career-dot {
+
+  animation: careerDotReveal 0.35s ease both;
+
+  animation-delay: var(--delay, 0s);
+
+}
+
+/* Estrutura do pulso */
+
+.career-item.current .career-dot::after {
+
+  content: "";
+
+  position: absolute;
+
+  inset: -2px;
+
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+
+  opacity: 0;
+
+}
+
+/* Pulso do cargo atual */
+
+.career-timeline.animate
+.career-item.current .career-dot::after {
+
+  animation: careerPulse 1.2s ease-out 2;
+
+  animation-delay: 1.4s;
+
+}
+
+/* Keyframes */
+
+@keyframes careerReveal {
+
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+}
+
+@keyframes careerLineDraw {
+
+  from {
+    transform: translateX(-50%) scaleY(0);
+  }
+
+  to {
+    transform: translateX(-50%) scaleY(1);
+  }
+
+}
+
+@keyframes careerDotReveal {
+
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.5);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+}
+
+@keyframes careerPulse {
+
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+
+}
+
+/* ========================================
+   EXPERIÊNCIA - RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 600px) {
+
+  #experiencia {
+
+    --career-date-width: 85px;
+    --career-rail-width: 18px;
+    --career-gap: 10px;
+
+  }
+
+  .career-date {
+    font-size: 0.75rem;
+  }
+
+  .career-content h3 {
+    font-size: 1rem;
+  }
+
+  .career-content p {
+    font-size: 0.85rem;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .career-company {
+    margin-left: 28px;
+  }
+
+  .career-item {
+
+    grid-template-columns: 18px minmax(0, 1fr);
+
+    row-gap: 5px;
+
+  }
+
+  .career-rail {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .career-date {
+
+    grid-column: 2;
+    grid-row: 1;
+
+    text-align: left;
+
+  }
+
+  .career-content {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .career-timeline *,
+  .career-timeline *::after {
+
+    animation: none !important;
+    transition: none !important;
+
+  }
+
+}
+
+/* ========================================
+   UI LAB - ESTRUTURA
+======================================== */
+
+#ui-lab {
+
+  margin-top: 4rem;
+
+  --lab-list-width: 43%;
+  --lab-preview-height: 280px;
+
+}
+
+.lab-intro {
+
+  color: var(--text-secondary);
+
+  font-size: 0.95rem;
+  line-height: 1.7;
+
+  margin-bottom: 2rem;
+
+}
+
+.lab-layout {
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, var(--lab-list-width))
+    minmax(0, 1fr);
+
+  align-items: start;
+
+  gap: 32px;
+
+}
+
+/* ========================================
+   UI LAB - LISTA DE COMPONENTES
+======================================== */
+
+.lab-list {
+
+  counter-reset: lab-counter;
+
+}
+
+.lab-item {
+
+  counter-increment: lab-counter;
+
+  display: grid;
+
+  grid-template-columns:
+  24px
+  minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 12px;
+
+  width: 100%;
+
+  padding: 18px 0;
+
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+
+  background: transparent;
+
+  font-family: inherit;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition: border-color 0.3s ease;
+
+}
+
+/* Numeracao automatica */
+
+.lab-number {
+
+  color: var(--text-muted);
+
+  font-size: 0.8rem;
+
+}
+
+.lab-number::before {
+
+  content: counter(lab-counter, decimal-leading-zero);
+
+}
+
+.lab-heading {
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+}
+
+.lab-title {
+
+  color: var(--text-primary);
+
+  font-size: 1rem;
+  font-weight: 600;
+
+  transition: color 0.25s ease;
+
+}
+
+.lab-technology {
+
+  color: var(--text-secondary);
+
+  font-size: 0.75rem;
+
+}
+
+.lab-item i {
+
+  color: var(--text-muted);
+
+  font-size: 0.8rem;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+
+}
+
+/* Componente selecionado */
+
+.lab-item.active {
+
+  border-color: var(--accent);
+
+}
+
+.lab-item.active .lab-title,
+.lab-item.active .lab-number,
+.lab-item.active i,
+.lab-item:hover .lab-title,
+.lab-item:hover i {
+
+  color: var(--accent);
+
+}
+
+.lab-item.active i,
+.lab-item:hover i {
+
+  transform: translate(2px, -2px);
+
+}
+
+.lab-item:focus-visible {
+
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+
+}
+
+/* ========================================
+   UI LAB - PAINEL DE VISUALIZACAO
+======================================== */
+
+.lab-preview {
+
+  position: sticky;
+  top: 40px;
+
+  min-width: 0;
+
+  background: var(--bg-secondary);
+
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+
+  overflow: hidden;
+
+}
+
+.lab-preview-header {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 12px 16px;
+
+  border-bottom: 1px solid var(--border-color);
+
+  color: var(--text-muted);
+
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+
+}
+
+.lab-status {
+
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  color: var(--accent);
+
+  letter-spacing: 0;
+
+}
+
+.lab-status::before {
+
+  content: "";
+
+  width: 7px;
+  height: 7px;
+
+  background: var(--accent);
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 8px rgba(64, 220, 233, 0.4);
+
+}
+
+/* Area de demonstracao */
+
+.lab-display {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: var(--lab-preview-height);
+
+  padding: 20px;
+
+  background: var(--bg-primary);
+
+}
+
+.lab-display svg {
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 300px;
+
+}
+
+/* Troca de componentes */
+
+.lab-component[hidden] {
+
+  display: none;
+
+}
+
+.lab-component:not([hidden]) {
+
+  animation: labReveal 0.35s ease both;
+
+}
+
+@keyframes labReveal {
+
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+/* Controles da demonstracao */
+
+.lab-controls {
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  min-height: 125px;
+
+  padding: 16px;
+
+  border-top: 1px solid var(--border-color);
+
+}
+
+.lab-controls label {
+
+  display: flex;
+  justify-content: space-between;
+
+  color: var(--text-secondary);
+
+  font-size: 0.8rem;
+
+}
+
+.lab-controls output {
+
+  color: var(--accent);
+
+}
+
+.lab-controls input[type="range"] {
+
+  width: 100%;
+
+  accent-color: var(--accent);
+
+  cursor: pointer;
+
+}
+
+/* Descricao inferior */
+
+.lab-description {
+
+  padding: 14px 16px;
+
+  border-top: 1px solid var(--border-color);
+
+  color: var(--text-secondary);
+
+  font-size: 0.8rem;
+  line-height: 1.6;
+
+}
+
+/* ========================================
+   UI LAB - PREVIEW SIMPLIFICADO
+======================================== */
+
+.lab-preview-content {
+
+  overflow: hidden;
+
+}
+
+.lab-image {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  aspect-ratio: 16 / 10;
+
+  padding: 12px;
+
+  overflow: hidden;
+
+  background: var(--bg-primary);
+
+  border-bottom: 1px solid var(--border-color);
+
+}
+
+.lab-image img {
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  border-radius: 5px;
+
+  transition: transform 0.4s ease;
+
+}
+
+.lab-image img[hidden],
+#lab-image-placeholder[hidden] {
+
+  display: none;
+
+}
+
+#lab-image-placeholder {
+
+  color: var(--text-muted);
+
+  font-size: 0.85rem;
+
+}
+
+.lab-image:hover img {
+
+  transform: scale(1.035);
+
+}
+
+/* Informacoes */
+
+.lab-info {
+
+  padding: 20px;
+
+}
+
+.lab-info h3 {
+
+  color: var(--text-primary);
+
+  font-size: 1.1rem;
+  font-weight: 600;
+
+  margin-bottom: 12px;
+
+}
+
+.lab-info p {
+
+  color: var(--text-secondary);
+
+  font-size: 0.85rem;
+  line-height: 1.8;
+
+  margin-bottom: 16px;
+
+}
+
+/* Tecnologias */
+
+.lab-tags {
+
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+}
+
+.lab-tags span {
+
+  padding: 5px 9px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+
+  background: var(--bg-primary);
+
+  color: var(--text-secondary);
+
+  font-size: 0.75rem;
+
+  transition: border-color 0.25s ease;
+
+}
+
+.lab-tags span:hover {
+
+  border-color: var(--accent);
+
+}
+
+/* Animacao de troca */
+
+.lab-preview-content.reveal {
+
+  animation: labPreviewReveal 0.4s ease both;
+
+}
+
+@keyframes labPreviewReveal {
+
+  from {
+
+    opacity: 0;
+    transform: translateY(8px);
+
+  }
+
+  to {
+
+    opacity: 1;
+    transform: translateY(0);
+
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .lab-preview-content.reveal {
+
+    animation: none;
+
+  }
+
+  .lab-image:hover img {
+
+    transform: none;
+
+  }
+
 }
